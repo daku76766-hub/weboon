@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - WEBOON</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .manga-animation {
+            width: 100%;
+            max-width: 600px;
+            height: 380px;
+            margin: 30px auto 50px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stick-person {
+            position: absolute;
+            left: 50%;
+            bottom: 80px;
+            transform: translateX(-50%);
+            animation: personAppear 0.8s ease forwards;
+        }
+        
+        @keyframes personAppear {
+            0% { opacity: 0; transform: translateX(-50%) translateY(50px); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        
+        .stick-head {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #00d9ff;
+            border-radius: 50%;
+            background: #0a0e27;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+        
+        .stick-eye {
+            width: 8px;
+            height: 12px;
+            background: #00d9ff;
+            border-radius: 50%;
+            position: absolute;
+            top: 18px;
+            animation: blink 3s ease-in-out infinite;
+        }
+        
+        .stick-eye.left { left: 12px; }
+        .stick-eye.right { right: 12px; }
+        
+        @keyframes blink {
+            0%, 90%, 100% { height: 12px; }
+            95% { height: 2px; }
+        }
+        
+        .stick-mouth {
+            width: 20px;
+            height: 10px;
+            border: 2px solid #00d9ff;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .stick-body {
+            width: 4px;
+            height: 60px;
+            background: #00d9ff;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+        }
+        
+        .stick-arm {
+            width: 4px;
+            height: 45px;
+            background: #00d9ff;
+            position: absolute;
+            box-shadow: 0 0 12px rgba(0, 217, 255, 0.4);
+        }
+        
+        .stick-arm.left {
+            left: -20px;
+            top: 10px;
+            transform: rotate(-45deg);
+            transform-origin: top center;
+        }
+        
+        .stick-arm.right {
+            right: -20px;
+            top: 10px;
+            transform: rotate(120deg);
+            transform-origin: top center;
+            animation: armToEar 1.5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        @keyframes armToEar {
+            0%, 100% { transform: rotate(120deg); }
+            50% { transform: rotate(125deg); }
+        }
+        
+        .stick-leg {
+            width: 4px;
+            height: 50px;
+            background: #00d9ff;
+            position: absolute;
+            bottom: -50px;
+            box-shadow: 0 0 12px rgba(0, 217, 255, 0.4);
+        }
+        
+        .stick-leg.left {
+            left: -10px;
+            transform: rotate(-10deg);
+        }
+        
+        .stick-leg.right {
+            right: -10px;
+            transform: rotate(10deg);
+        }
+        
+        .telephone {
+            position: absolute;
+            right: -45px;
+            top: -25px;
+            animation: phoneRing 0.5s ease-in-out infinite;
+            animation-delay: 1.2s;
+        }
+        
+        .phone-body {
+            width: 28px;
+            height: 48px;
+            background: #00d9ff;
+            border-radius: 8px;
+            border: 3px solid #00a8cc;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+        }
+        
+        .phone-screen {
+            width: 20px;
+            height: 32px;
+            background: #1a1f3a;
+            border-radius: 3px;
+            margin: 4px auto;
+        }
+        
+        @keyframes phoneRing {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        
+        .speech-bubble {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: white;
+            padding: 18px 25px;
+            border-radius: 20px;
+            border: 4px solid #00d9ff;
+            box-shadow: 0 5px 25px rgba(0, 217, 255, 0.5);
+            animation: bubbleAppear 0.6s ease 0.8s forwards;
+            min-width: 240px;
+            z-index: 10;
+        }
+        
+        @keyframes bubbleAppear {
+            0% { opacity: 0; transform: translateX(-50%) scale(0); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+        
+        .bubble-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #00d9ff;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+        }
+        
+        .bubble-tail {
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 22px solid white;
+        }
+        
+        .bubble-tail::before {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: -19px;
+            width: 0;
+            height: 0;
+            border-left: 19px solid transparent;
+            border-right: 19px solid transparent;
+            border-top: 26px solid #00d9ff;
+        }
+        
+        @media (max-width: 768px) {
+            .manga-animation { height: 330px; margin: 25px auto 40px; }
+            .speech-bubble { min-width: 200px; padding: 15px 20px; top: -110px; }
+            .bubble-text { font-size: 1.1rem; }
+            .stick-head { width: 42px; height: 42px; }
+            .stick-body { height: 50px; }
+            .stick-arm { height: 38px; }
+            .telephone { right: -38px; top: -20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .manga-animation { height: 290px; margin: 20px auto 35px; }
+            .speech-bubble { min-width: 180px; padding: 12px 18px; top: -100px; }
+            .bubble-text { font-size: 1rem; letter-spacing: 1px; }
+            .stick-head { width: 38px; height: 38px; }
+            .stick-body { height: 45px; }
+            .stick-arm { height: 32px; }
+            .telephone { right: -32px; top: -18px; }
+            .phone-body { width: 24px; height: 42px; }
+            .phone-screen { width: 18px; height: 28px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="letter" style="animation-delay: 0.1s">W</span>
+                    <span class="letter" style="animation-delay: 0.2s">E</span>
+                    <span class="letter" style="animation-delay: 0.3s">B</span>
+                    <span class="letter" style="animation-delay: 0.4s">O</span>
+                    <span class="letter" style="animation-delay: 0.5s">O</span>
+                    <span class="letter" style="animation-delay: 0.6s">N</span>
+                </div>
+                
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </button>
+                
+                <nav id="nav-menu">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="service.html" class="nav-link">Services</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="contact-section">
+        <h1>Contact Me</h1>
+        
+        <div class="manga-animation">
+            <div class="stick-person">
+                <div class="speech-bubble">
+                    <div class="bubble-text">I WANT A WEBSITE!</div>
+                    <div class="bubble-tail"></div>
+                </div>
+                
+                <div class="stick-head">
+                    <div class="stick-eye left"></div>
+                    <div class="stick-eye right"></div>
+                    <div class="stick-mouth"></div>
+                </div>
+                
+                <div class="stick-body">
+                    <div class="stick-arm left"></div>
+                    <div class="stick-arm right">
+                        <div class="telephone">
+                            <div class="phone-body">
+                                <div class="phone-screen"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stick-leg left"></div>
+                    <div class="stick-leg right"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-container">
+            
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                
+                <div class="info-item">
+                    <strong>📧 Email:</strong>
+                    <span>udayanandsingh01@gmail.com</span>
+                </div>
+                
+                <div class="info-item">
+                    <strong>📱 WhatsApp:</strong>
+                    <span>8417963442</span>
+                </div>
+                
+                <div class="info-item">
+                    <strong>⏰ Availability:</strong>
+                    <span>Monday - Saturday, 9 AM - 6 PM</span>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 <span class="brand-name">WEBOON</span>. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navMenu.contains(event.target);
+            const isClickOnHamburger = hamburger.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnHamburger && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBOON - Professional Web Development</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="loader-overlay" id="loader">
+        
+        <div class="weboon-container">
+            <div class="drop-letter" style="animation-delay: 0s">W</div>
+            <div class="drop-letter" style="animation-delay: 0.5s">E</div>
+            <div class="drop-letter" style="animation-delay: 1s">B</div>
+            <div class="drop-letter" style="animation-delay: 1.5s">O</div>
+            <div class="drop-letter" style="animation-delay: 2s">O</div>
+            <div class="drop-letter" style="animation-delay: 2.5s">N</div>
+        </div>
+        
+        <div class="dust-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="welcome-person">
+            <div class="welcome-head"></div>
+            <div class="welcome-body">
+                <div class="welcome-arm left-arm"></div>
+                <div class="welcome-arm right-arm"></div>
+                <div class="welcome-leg left-leg"></div>
+                <div class="welcome-leg right-leg"></div>
+            </div>
+        </div>
+        
+        <div class="welcome-message">Welcome to WEBOON!</div>
+        
+    </div>
+    
+    <div class="main-content" id="mainContent">
+        
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="letter" style="animation-delay: 0.1s">W</span>
+                        <span class="letter" style="animation-delay: 0.2s">E</span>
+                        <span class="letter" style="animation-delay: 0.3s">B</span>
+                        <span class="letter" style="animation-delay: 0.4s">O</span>
+                        <span class="letter" style="animation-delay: 0.5s">O</span>
+                        <span class="letter" style="animation-delay: 0.6s">N</span>
+                    </div>
+                    
+                    <button class="hamburger" id="hamburger" aria-label="Menu">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </button>
+                    
+                    <nav id="nav-menu">
+                        <ul>
+                            <li><a href="index.html" class="nav-link">Home</a></li>
+                            <li><a href="about.html" class="nav-link">About</a></li>
+                            <li><a href="service.html" class="nav-link">Services</a></li>
+                            <li><a href="contact.html" class="nav-link">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-illustration">
+                    <div class="computer">
+                        <div class="screen">
+                            <div class="code-line"></div>
+                            <div class="code-line"></div>
+                            <div class="code-line"></div>
+                        </div>
+                        <div class="keyboard"></div>
+                    </div>
+                    <div class="person">
+                        <div class="head"></div>
+                        <div class="body"></div>
+                        <div class="arm-left"></div>
+                        <div class="arm-right"></div>
+                    </div>
+                </div>
+                
+                <h1>Welcome to WEBOON</h1>
+                <p>Professional web development services that transform your ideas into reality. We create modern, responsive, and user-friendly websites that help your business grow.</p>
+                <a href="service.html" class="btn">View Our Services</a>
+            </div>
+            
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>&copy; 2025 <span class="brand-name">WEBOON</span>. All rights reserved.</p>
+        </footer>
+        
+    </div>
+    
+    <script>
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            const mainContent = document.getElementById('mainContent');
+            
+            setTimeout(function() {
+                loader.classList.add('fade-out');
+            }, 8000);
+            
+            setTimeout(function() {
+                loader.style.display = 'none';
+                mainContent.classList.add('show');
+                document.body.style.overflow = 'auto';
+            }, 10000);
+        });
+        
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navMenu.contains(event.target);
+            const isClickOnHamburger = hamburger.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnHamburger && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+    
+</body>
+</html>

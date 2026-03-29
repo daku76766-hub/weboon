@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - WEBOON</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .success-animation {
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            margin: 40px auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+        
+        .mountain {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-bottom: 160px solid #1a1f3a;
+            filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.3));
+            animation: mountainShake 3s ease forwards;
+            z-index: 2;
+        }
+        
+        @keyframes mountainShake {
+            0%, 40% { transform: translateY(-50%) scale(1); opacity: 1; }
+            45% { transform: translateY(-50%) translateX(-5px); }
+            50% { transform: translateY(-50%) translateX(5px); }
+            60% { transform: translateY(-50%) scale(1.1); opacity: 1; }
+            80% { transform: translateY(-50%) scale(0.8); opacity: 0; }
+            100% { transform: translateY(-50%) scale(0); opacity: 0; }
+        }
+        
+        .particle {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #00d9ff;
+            border-radius: 3px;
+            opacity: 0;
+            animation: explode 1s ease-out forwards;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.8);
+            z-index: 3;
+        }
+        
+        .particle:nth-child(1) { animation-delay: 2.3s; }
+        .particle:nth-child(2) { animation-delay: 2.3s; }
+        .particle:nth-child(3) { animation-delay: 2.3s; }
+        .particle:nth-child(4) { animation-delay: 2.3s; }
+        .particle:nth-child(5) { animation-delay: 2.3s; }
+        .particle:nth-child(6) { animation-delay: 2.3s; }
+        
+        @keyframes explode {
+            0% { opacity: 1; transform: translate(0, 0); }
+            100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.3) rotate(360deg); }
+        }
+        
+        .particle:nth-child(1) { --x: -150px; --y: -150px; }
+        .particle:nth-child(2) { --x: 0px; --y: -180px; }
+        .particle:nth-child(3) { --x: 150px; --y: -150px; }
+        .particle:nth-child(4) { --x: -140px; --y: 50px; }
+        .particle:nth-child(5) { --x: 0px; --y: 80px; }
+        .particle:nth-child(6) { --x: 140px; --y: 50px; }
+        
+        .fighter {
+            position: absolute;
+            left: -200px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: runIn 1.5s ease forwards, punchMotion 1.5s ease 1.5s forwards;
+            z-index: 1;
+        }
+        
+        @keyframes runIn {
+            100% { left: 100px; }
+        }
+        
+        @keyframes punchMotion {
+            0% { transform: translateY(-50%) scale(1) translateX(0); }
+            50% { transform: translateY(-50%) scale(1.2) translateX(30px); }
+            100% { transform: translateY(-50%) scale(1) translateX(20px); }
+        }
+        
+        .fighter-body {
+            width: 40px;
+            height: 60px;
+            background: #00d9ff;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+        }
+        
+        .fighter-head {
+            width: 35px;
+            height: 35px;
+            background: #00d9ff;
+            border-radius: 50%;
+            position: absolute;
+            top: -30px;
+            left: 2px;
+            border: 3px solid #00a8cc;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+        }
+        
+        .fighter-arm {
+            width: 50px;
+            height: 10px;
+            background: #00d9ff;
+            position: absolute;
+            top: 15px;
+            right: -50px;
+            border-radius: 5px;
+            animation: punch 1.5s ease 1.5s forwards;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.4);
+        }
+        
+        @keyframes punch {
+            0% { width: 50px; }
+            50% { width: 80px; }
+            100% { width: 70px; }
+        }
+        
+        .fighter-fist {
+            width: 15px;
+            height: 15px;
+            background: #00a8cc;
+            border-radius: 3px;
+            position: absolute;
+            right: -8px;
+            top: -2px;
+        }
+        
+        .fighter-leg {
+            width: 12px;
+            height: 35px;
+            background: #00d9ff;
+            position: absolute;
+            bottom: -35px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.4);
+        }
+        
+        .fighter-leg.left { left: 8px; }
+        .fighter-leg.right { right: 8px; }
+        
+        .impact {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.9), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: impactBurst 0.5s ease 2.3s forwards;
+            z-index: 4;
+        }
+        
+        @keyframes impactBurst {
+            0% { opacity: 0; transform: translateY(-50%) scale(0); }
+            50% { opacity: 1; transform: translateY(-50%) scale(2); }
+            100% { opacity: 0; transform: translateY(-50%) scale(3); }
+        }
+        
+        .success-text {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5rem;
+            font-weight: bold;
+            color: #00d9ff;
+            text-shadow: 0 0 30px rgba(0, 217, 255, 1);
+            opacity: 0;
+            animation: successAppear 1s ease 3s forwards;
+            z-index: 5;
+        }
+        
+        @keyframes successAppear {
+            0% { opacity: 0; transform: translateX(-50%) scale(0); }
+            60% { opacity: 1; transform: translateX(-50%) scale(1.3); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .success-animation { height: 350px; max-width: 90%; }
+            .mountain {
+                right: 40px;
+                border-left: 80px solid transparent;
+                border-right: 80px solid transparent;
+                border-bottom: 120px solid #1a1f3a;
+            }
+            .success-text { font-size: 3.5rem; bottom: 15px; }
+            .fighter { transform: translateY(-50%) scale(0.8); }
+            .particle { right: 40px; }
+            .impact { right: 40px; }
+        }
+        
+        @media (max-width: 480px) {
+            .success-animation { height: 300px; }
+            .mountain {
+                right: 20px;
+                border-left: 60px solid transparent;
+                border-right: 60px solid transparent;
+                border-bottom: 90px solid #1a1f3a;
+            }
+            .success-text { font-size: 2.5rem; bottom: 10px; }
+            .fighter { transform: translateY(-50%) scale(0.7); }
+            .particle { right: 20px; }
+            .impact { right: 20px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="letter" style="animation-delay: 0.1s">W</span>
+                    <span class="letter" style="animation-delay: 0.2s">E</span>
+                    <span class="letter" style="animation-delay: 0.3s">B</span>
+                    <span class="letter" style="animation-delay: 0.4s">O</span>
+                    <span class="letter" style="animation-delay: 0.5s">O</span>
+                    <span class="letter" style="animation-delay: 0.6s">N</span>
+                </div>
+                
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </button>
+                
+                <nav id="nav-menu">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="service.html" class="nav-link">Services</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="about-section">
+        <h1>About Me</h1>
+        
+        <div class="success-animation">
+            <div class="mountain"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            
+            <div class="fighter">
+                <div class="fighter-head"></div>
+                <div class="fighter-body">
+                    <div class="fighter-arm">
+                        <div class="fighter-fist"></div>
+                    </div>
+                    <div class="fighter-leg left"></div>
+                    <div class="fighter-leg right"></div>
+                </div>
+            </div>
+            
+            <div class="impact"></div>
+            <div class="success-text">SUCCESS</div>
+        </div>
+        
+        <p>At WEBOON, we believe in breaking through barriers and achieving the impossible. Just like breaking through a mountain with determination, we tackle every challenge with passion and dedication. Our journey in web development is driven by the desire to transform obstacles into opportunities.</p>
+        
+        <p>We are a team of passionate developers, designers, and problem-solvers who believe in the power of clean code, innovative design, and user-centric solutions. Every project we undertake is treated as a unique challenge where we apply our expertise to deliver exceptional results.</p>
+        
+        <p>Our philosophy is simple: face every challenge head-on, never give up, and celebrate every success along the way. We combine modern technologies with creative thinking to build websites and applications that not only meet expectations but exceed them.</p>
+        
+        <div class="skills-section">
+            <h2>Our Expertise</h2>
+            <div class="skills-container">
+                <div class="skill-item">HTML5</div>
+                <div class="skill-item">CSS3</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">Responsive Design</div>
+                <div class="skill-item">UI/UX Design</div>
+                <div class="skill-item">Web Development</div>
+                <div class="skill-item">Problem Solving</div>
+                <div class="skill-item">Git & GitHub</div>
+                <div class="skill-item">Mobile-First Development</div>
+                <div class="skill-item">Performance Optimization</div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 <span class="brand-name">WEBOON</span>. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navMenu.contains(event.target);
+            const isClickOnHamburger = hamburger.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnHamburger && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+    
+</body>
+</html>

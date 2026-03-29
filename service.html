@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - WEBOON</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .service-card {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUpFade 0.8s ease forwards;
+        }
+        
+        .service-card:nth-child(1) { animation-delay: 0.2s; }
+        .service-card:nth-child(2) { animation-delay: 0.4s; }
+        .service-card:nth-child(3) { animation-delay: 0.6s; }
+        .service-card:nth-child(4) { animation-delay: 0.8s; }
+        
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="letter" style="animation-delay: 0.1s">W</span>
+                    <span class="letter" style="animation-delay: 0.2s">E</span>
+                    <span class="letter" style="animation-delay: 0.3s">B</span>
+                    <span class="letter" style="animation-delay: 0.4s">O</span>
+                    <span class="letter" style="animation-delay: 0.5s">O</span>
+                    <span class="letter" style="animation-delay: 0.6s">N</span>
+                </div>
+                
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </button>
+                
+                <nav id="nav-menu">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="service.html" class="nav-link">Services</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="services-section">
+        <h1>Our Services</h1>
+        
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h2>Web Development</h2>
+                <p>Building modern, fast, and secure websites using the latest web technologies. We create responsive, scalable solutions from simple landing pages to complex web applications.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h2>UI/UX Design</h2>
+                <p>Creating beautiful and intuitive user interfaces that provide exceptional user experiences. We focus on clean design, seamless navigation, and user satisfaction.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h2>Responsive Design</h2>
+                <p>Developing websites that look stunning and work flawlessly on all devices - desktops, tablets, and mobile phones. Mobile-first approach guarantees optimal performance.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h2>Maintenance & Support</h2>
+                <p>Keeping your website up-to-date, secure, and running at peak performance. We provide ongoing support, regular updates, and continuous improvements.</p>
+            </div>
+            
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 <span class="brand-name">WEBOON</span>. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navMenu.contains(event.target);
+            const isClickOnHamburger = hamburger.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnHamburger && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+    
+</body>
+</html>
